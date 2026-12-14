@@ -171,9 +171,7 @@ function projectSshEntries(ctx: AuthorityProjectionContext): AutomationHostCatal
       .map((target) => [target.targetId, target])
   )
   const candidateIds = new Set<string>(liveTargets.keys())
-  for (const targetId of ctx.ssh.removedTargetLabels.keys()) {
-    candidateIds.add(targetId)
-  }
+  // Why: a removed target's label is kept for tagging, not for listing; only a stored reference earns a row.
   for (const targetId of ctx.referenced.targetIds) {
     candidateIds.add(targetId)
   }
